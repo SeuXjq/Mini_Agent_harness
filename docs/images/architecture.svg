@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <style>
+      .title { font: 700 22px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .step-num { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FFFFFF; }
+      .box-title { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #0F172A; }
+      .box-file { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #334155; }
+      .box-desc { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .tag-text { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background (Light & Dark Mode Safe) -->
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="title">Mini Agent Harness — 5 步渐进式分层架构</text>
+  <text x="36" y="66" class="subtitle">纯 Python 标准库 + httpx，从一次裸 HTTP 请求演进到 MCP 跨进程协议与 Subagent 上下文隔离</text>
+
+  <!-- Step 5 (Top Layer) -->
+  <rect x="36" y="92" width="888" height="76" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <rect x="52" y="108" width="62" height="22" rx="11" fill="#7C3AED"/>
+  <text x="83" y="123" text-anchor="middle" class="step-num">STEP 5</text>
+  <text x="128" y="124" class="box-title">能力扩展层：MCP 跨进程工具 + Subagent 委派隔离</text>
+  <text x="52" y="152" class="box-file">mcp_client.py · mcp_server_demo.py · subagent.py · step5_full_agent.py</text>
+  <rect x="598" y="106" width="144" height="24" rx="6" fill="#EDE9FE"/>
+  <text x="670" y="122" text-anchor="middle" class="tag-text" fill="#5B21B6">stdio JSON-RPC 2.0</text>
+  <rect x="752" y="106" width="154" height="24" rx="6" fill="#EDE9FE"/>
+  <text x="829" y="122" text-anchor="middle" class="tag-text" fill="#5B21B6">独立 Session 上下文隔离</text>
+  <text x="598" y="152" class="box-desc">instructions 注入 system_prompt · depth 限制防死循环</text>
+
+  <!-- Step 4 -->
+  <rect x="36" y="182" width="888" height="76" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+  <rect x="52" y="198" width="62" height="22" rx="11" fill="#EA580C"/>
+  <text x="83" y="213" text-anchor="middle" class="step-num">STEP 4</text>
+  <text x="128" y="214" class="box-title">工程治理层：5 步工具管线 + 上下文压缩引擎</text>
+  <text x="52" y="242" class="box-file">pipeline.py · compaction.py · step4_harness.py</text>
+  <rect x="598" y="196" width="144" height="24" rx="6" fill="#FFEDD5"/>
+  <text x="670" y="212" text-anchor="middle" class="tag-text" fill="#9A3412">审批 Lock + 超时熔断</text>
+  <rect x="752" y="196" width="154" height="24" rx="6" fill="#FFEDD5"/>
+  <text x="829" y="212" text-anchor="middle" class="tag-text" fill="#9A3412">保头压中保尾 + 配对保护</text>
+  <text x="598" y="242" class="box-desc">lookup → parse → validate → approval → timeout · compacted 事件</text>
+
+  <!-- Step 3 -->
+  <rect x="36" y="272" width="888" height="76" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="52" y="288" width="62" height="22" rx="11" fill="#059669"/>
+  <text x="83" y="303" text-anchor="middle" class="step-num">STEP 3</text>
+  <text x="128" y="304" class="box-title">状态持久层：JSONL 事件溯源 + 崩溃后销账自愈</text>
+  <text x="52" y="332" class="box-file">session.py · step3_session.py · .sessions/&lt;id&gt;/session.v1.jsonl</text>
+  <rect x="598" y="286" width="144" height="24" rx="6" fill="#D1FAE5"/>
+  <text x="670" y="302" text-anchor="middle" class="tag-text" fill="#065F46">Append-Only 单一数据源</text>
+  <rect x="752" y="286" width="154" height="24" rx="6" fill="#D1FAE5"/>
+  <text x="829" y="302" text-anchor="middle" class="tag-text" fill="#065F46">pending Set 销账防 400</text>
+  <text x="598" y="332" class="box-desc">不删旧日志，追加 turn_cancelled(rollbackToEvent) 逻辑回滚</text>
+
+  <!-- Step 2 -->
+  <rect x="36" y="362" width="888" height="76" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="52" y="378" width="62" height="22" rx="11" fill="#2563EB"/>
+  <text x="83" y="393" text-anchor="middle" class="step-num">STEP 2</text>
+  <text x="128" y="394" class="box-title">执行闭环层：Tool Calling + 并行 Agent Loop</text>
+  <text x="52" y="422" class="box-file">tools.py · step2_loop.py · llm.py (流式 tool_calls 增量拼接)</text>
+  <rect x="598" y="376" width="144" height="24" rx="6" fill="#DBEAFE"/>
+  <text x="670" y="392" text-anchor="middle" class="tag-text" fill="#1E40AF">asyncio.gather 并行执行</text>
+  <rect x="752" y="376" width="154" height="24" rx="6" fill="#DBEAFE"/>
+  <text x="829" y="392" text-anchor="middle" class="tag-text" fill="#1E40AF">错误转字符串模型自愈</text>
+  <text x="598" y="422" class="box-desc">LLM 输出点菜单 → Harness 执行 → tool_call_id 配对回填 → 循环</text>
+
+  <!-- Step 1 (Bottom Foundation) -->
+  <rect x="36" y="452" width="888" height="68" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="52" y="466" width="62" height="22" rx="11" fill="#334155"/>
+  <text x="83" y="481" text-anchor="middle" class="step-num">STEP 1</text>
+  <text x="128" y="482" class="box-title">基础通信层：裸 HTTP 流式协议 + 多轮上下文 + 单轮取消</text>
+  <text x="52" y="508" class="box-file">config.py · llm.py · step1_chat.py</text>
+  <rect x="598" y="465" width="144" height="24" rx="6" fill="#E2E8F0"/>
+  <text x="670" y="481" text-anchor="middle" class="tag-text" fill="#334155">手写 parse_sse 分片拼装</text>
+  <rect x="752" y="465" width="154" height="24" rx="6" fill="#E2E8F0"/>
+  <text x="829" y="481" text-anchor="middle" class="tag-text" fill="#334155">SIGINT 单轮打断回滚</text>
+  <text x="598" y="508" class="box-desc">POST /chat/completions · include_usage · 思考过程不回填历史</text>
+
+  <!-- Upward evolution arrows on left margin -->
+  <line x1="20" y1="486" x2="20" y2="128" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

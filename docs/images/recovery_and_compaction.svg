@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+  <defs>
+    <style>
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #0F172A; }
+      .sec-title { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #1E293B; }
+      .label { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #0F172A; }
+      .small { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #334155; }
+      .warn { font: 700 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #DC2626; }
+      .ok { font: 700 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #059669; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="470" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="40" class="title">Agent Harness 两大核心不变量：崩溃自愈 &amp; 上下文压缩</text>
+
+  <!-- Panel 1: Crash Recovery -->
+  <rect x="32" y="58" width="896" height="184" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="50" y="84" class="sec-title">① JSONL 事件溯源崩溃恢复（Step 3 · 不改原日志，追加冲正，回放裁剪）</text>
+
+  <!-- Event blocks -->
+  <rect x="50" y="102" width="160" height="58" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="130" y="124" text-anchor="middle" class="label">健康轮次 1</text>
+  <text x="130" y="143" text-anchor="middle" class="small">user + assistant (完整)</text>
+
+  <line x1="210" y1="131" x2="234" y2="131" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="238" y="102" width="225" height="58" rx="8" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="350" y="122" text-anchor="middle" class="warn">坏轮次 2（os._exit 硬崩溃）</text>
+  <text x="350" y="140" text-anchor="middle" class="small">assistant(tool_calls) 缺 tool_result</text>
+  <text x="350" y="154" text-anchor="middle" class="mono">起点 idx=2 · 不修复直发 → HTTP 400</text>
+
+  <line x1="463" y1="131" x2="487" y2="131" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="491" y="102" width="210" height="58" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="596" y="123" text-anchor="middle" class="label">追加冲正事件</text>
+  <text x="596" y="141" text-anchor="middle" class="mono">turn_cancelled</text>
+  <text x="596" y="155" text-anchor="middle" class="small">rollbackToEvent: 2（保留现场）</text>
+
+  <line x1="701" y1="131" x2="725" y2="131" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="729" y="102" width="180" height="58" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="819" y="124" text-anchor="middle" class="label">新轮次 3</text>
+  <text x="819" y="143" text-anchor="middle" class="small">user → tool → assistant</text>
+
+  <!-- Replay result bar -->
+  <rect x="50" y="178" width="859" height="46" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="68" y="205" class="ok">derive_messages() 回放结果：</text>
+  <rect x="242" y="187" width="130" height="28" rx="6" fill="#FFFFFF" stroke="#10B981"/>
+  <text x="307" y="205" text-anchor="middle" class="label">system prompt</text>
+  <text x="383" y="206" class="label">+</text>
+  <rect x="398" y="187" width="140" height="28" rx="6" fill="#FFFFFF" stroke="#10B981"/>
+  <text x="468" y="205" text-anchor="middle" class="label">健康轮次 1（保留）</text>
+  <text x="549" y="206" class="label">+</text>
+  <rect x="564" y="187" width="140" height="28" rx="6" fill="#FFFFFF" stroke="#10B981"/>
+  <text x="634" y="205" text-anchor="middle" class="label">新轮次 3（保留）</text>
+  <text x="724" y="205" class="small">（坏轮次 2 已逻辑裁掉）</text>
+
+  <!-- Panel 2: Context Compaction -->
+  <rect x="32" y="258" width="896" height="190" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="50" y="284" class="sec-title">② 上下文压缩策略（Step 4 · 保头 + 压中 + 保尾 + tool_calls 配对边界保护）</text>
+
+  <!-- Segment 1: System -->
+  <rect x="50" y="302" width="135" height="66" rx="8" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="117" y="326" text-anchor="middle" class="label">System Prompt</text>
+  <text x="117" y="344" text-anchor="middle" class="small">永远保留（保头）</text>
+  <text x="117" y="359" text-anchor="middle" class="mono">index = 0</text>
+
+  <!-- Segment 2: Middle compressed -->
+  <rect x="198" y="302" width="320" height="66" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="358" y="324" text-anchor="middle" class="label">较老历史消息 history[:cut] → 压缩区</text>
+  <text x="358" y="342" text-anchor="middle" class="small">调 LLM 总结成 1 条「交接摘要」（tools=None 禁调工具）</text>
+  <text x="358" y="359" text-anchor="middle" class="mono">写入 compacted 事件 (shadowedMessages=cut)</text>
+
+  <!-- Cut protection line -->
+  <line x1="534" y1="294" x2="534" y2="378" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <rect x="462" y="382" width="148" height="22" rx="6" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="536" y="397" text-anchor="middle" class="warn">配对保护切分点 cut</text>
+
+  <!-- Segment 3: Tail kept -->
+  <rect x="550" y="302" width="359" height="66" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="729" y="324" text-anchor="middle" class="label">最近高价值消息 history[cut:] → 原文保留（保尾）</text>
+  <text x="729" y="342" text-anchor="middle" class="small">在 keep_tokens 预算内从后往前截取</text>
+  <text x="729" y="359" text-anchor="middle" class="mono">若 cut 劈开 assistant(tool_calls) 与 tool → cut 前移！</text>
+
+  <!-- Footer tip -->
+  <text x="50" y="432" class="small">提示：原始历史依然完整保留在 session.v1.jsonl 中，仅在 derive_messages() 回放遇到 compacted 事件时用 1 条摘要替换前 cut 条消息。</text>
+</svg>
